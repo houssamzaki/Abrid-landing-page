@@ -138,6 +138,7 @@ h2 { font-size: clamp(3rem, 7vw, 6.6rem); line-height: .88; letter-spacing: -.05
   .hero::after { background: linear-gradient(180deg, #131526ee, #131526d9 36%, #13152608 84%), linear-gradient(90deg, #13152699, transparent); }
   .letter-layout { grid-template-columns: 1fr; gap: 3.5rem; }
   .letter-intro { padding-top: 0; }
+  .envelope[open] .envelope-flap { transform: rotateX(104deg); }
   .memory-grid { grid-template-columns: 1fr; gap: 1.85rem; }
   .photo { aspect-ratio: 5 / 4; }
 }
