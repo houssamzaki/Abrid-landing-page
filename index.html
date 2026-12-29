@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A welcome home for Abrid, with a letter and a few little things worth coming back to.">
+  <meta name="theme-color" content="#131526">
+  <title>Welcome home, Abrid</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="welcome.js" defer></script>
+</head>
+<body>
+  <a class="skip pill" href="#welcome">Skip to the welcome</a>
+  <header class="header" id="top">
+    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Abrid</a>
+    <nav aria-label="On this page">
+      <a href="#letter">The letter</a>
+      <a href="#memories">Memories</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="welcome" aria-labelledby="welcome-title" tabindex="-1">
+      <img class="hero-image" src="assets/blue-hour.webp" alt="" fetchpriority="high">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-inner shell">
+        <h1 id="welcome-title"><span>Welcome home,</span> <span>Abrid.</span></h1>
+        <p>Put your bags down. The light’s on, the kettle’s ready, and there’s a note waiting for you.</p>
+        <a class="pill hero-link" href="#letter">Find your letter <span aria-hidden="true">↓</span></a>
+      </div>
+      <button class="motion-toggle" type="button" hidden>Pause motion</button>
+    </section>
+
+    <section class="letter" id="letter" aria-labelledby="letter-title">
+      <div class="shell letter-layout">
+        <div class="letter-intro">
+          <h2 id="letter-title">A letter<br>for you.</h2>
+          <p>Come in and get comfortable. This has been waiting by the door.</p>
+        </div>
+        <details class="envelope">
+          <summary>
+            <span class="envelope-art" aria-hidden="true">
+              <span class="envelope-paper"></span>
+              <span class="envelope-pocket"></span>
+              <span class="envelope-flap"></span>
+              <span class="envelope-seal">✦</span>
+              <span class="envelope-name">For Abrid</span>
+            </span>
+            <span class="pill envelope-action"><span class="closed-label">Open the letter</span><span class="open-label">Close the letter</span><span aria-hidden="true">↗</span></span>
+          </summary>
+          <div class="letter-paper">
+            <p class="salutation">Dear Abrid,</p>
+            <p>We missed the sound of your key in the door. Your favorite mug is on the counter, and there’s a spot for you at the table. Tell us about the road when you’re ready. For now, just come in.</p>
+            <p class="signoff">We’re glad you’re home.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="memories" id="memories" aria-labelledby="memories-title">
+      <div class="shell">
+        <h2 id="memories-title">Little things worth<br>coming back to.</h2>
+        <div class="memory-grid">
+          <figure class="memory">
+            <div class="photo"><img src="assets/morning.webp" alt="A ceramic mug on a wooden windowsill in morning light" loading="lazy"></div>
+            <figcaption>Coffee before the house wakes.</figcaption>
+          </figure>
+          <figure class="memory">
+            <div class="photo"><img src="assets/long-way.webp" alt="Two people walking a winding path through hills at dusk" loading="lazy"></div>
+            <figcaption>Taking the long way back.</figcaption>
+          </figure>
+          <figure class="memory">
+            <div class="photo"><img src="assets/doorway.webp" alt="An open wooden door with warm light spilling onto the step" loading="lazy"></div>
+            <figcaption>The light we left on.</figcaption>
+          </figure>
+        </div>
+        <footer class="footer">
+          <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Abrid</a>
+          <a href="#top">Back to the top <span aria-hidden="true">↑</span></a>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
