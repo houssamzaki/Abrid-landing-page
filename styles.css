@@ -86,7 +86,7 @@ h1 span:last-child { animation-delay: 95ms; }
 .hero p { animation-delay: 155ms; }
 .hero-link { animation-delay: 220ms; animation-fill-mode: backwards; }
 @keyframes rise { from { transform: translateY(19px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes drift { from { transform: translate(-6%, -7%) scale(1.03); opacity: .5; } to { transform: translate(6%, 4%) scale(1.16); opacity: .95; } }
+@keyframes drift { from { transform: translate(-6%, -7%) scale(1.2); opacity: .5; } to { transform: translate(6%, 4%) scale(1.24); opacity: .95; } }
 
 .letter { background: radial-gradient(ellipse at 80% 45%, #e3d9ee, transparent 52%), var(--paper); }
 .letter-layout { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(4.5rem, 11vw, 9.5rem); }
