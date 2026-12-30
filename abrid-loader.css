@@ -1,2 +1,54 @@
-.abrid-loader{display:inline-flex;align-items:center;gap:.65rem;font:600 .875rem/1.2 Manrope,system-ui,sans-serif}.abrid-dots{display:block;width:60px;height:60px;overflow:visible;perspective:220px;transform-style:preserve-3d}.abrid-dot{fill:currentColor;transform-box:fill-box;transform-origin:center;transform:translate(var(--gx),var(--gy));animation:abrid-morph 4.5s cubic-bezier(.65,0,.35,1) infinite}@keyframes abrid-morph{0%,12%{transform:translate(var(--gx),var(--gy)) rotateY(0deg)}38%,62%{transform:translate(var(--rx),var(--ry)) rotateY(68deg)}88%,100%{transform:translate(var(--gx),var(--gy)) rotateY(0deg)}}@media(prefers-reduced-motion:reduce){.abrid-dot{animation:none;transform:translate(var(--gx),var(--gy))}}
+.abrid-loader {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font: 600 .875rem/1.2 system-ui, sans-serif;
+}
+
+.abrid-dots {
+  width: 60px;
+  height: 60px;
+  fill: currentColor;
+  overflow: visible;
+}
+
+.abrid-particle { transform: translate(var(--gx), var(--gy)); }
+.abrid-parallel {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 8.8;
+  stroke-linecap: round;
+}
+
+@property --abrid-wave-height {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 11px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .abrid-particle {
+    animation: abrid-gather 4.5s ease-in-out var(--join-delay, 0ms) infinite,
+      abrid-stretch 4.5s cubic-bezier(.45,0,.55,1) var(--join-delay, 0ms) infinite,
+      abrid-wave 1.5s ease-in-out var(--phase) infinite;
+  }
+}
+
+@keyframes abrid-gather {
+  /* Let the wave settle before the edges of neighboring pieces meet. */
+  0%, 17%, 99%, 100% { --abrid-wave-height: 11px; }
+  38%, 81% { --abrid-wave-height: 0px; }
+  0%, 23%, 96%, 100% { transform: translate(var(--gx), var(--gy)); }
+  45%, 76% { transform: translate(var(--rx), var(--ry)); }
+}
+
+@keyframes abrid-stretch {
+  0%, 29%, 92%, 100% { d: var(--dot); r: 5.8px; stroke-width: 8.8; }
+  47%, 74% { d: var(--segment); r: 9px; stroke-width: 5; }
+}
+
+@keyframes abrid-wave {
+  0%, 100% { translate: 0 var(--abrid-wave-height); }
+  50% { translate: 0 calc(-1 * var(--abrid-wave-height)); }
+}
 
