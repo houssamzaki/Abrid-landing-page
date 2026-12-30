@@ -1,1 +1,31 @@
-const form=document.querySelector("#chat-form"),prompt=document.querySelector("#prompt"),response=document.querySelector(".response"),copy=document.querySelector("#response-copy");document.querySelectorAll(".tool").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(item=>item.classList.remove("active"));button.classList.add("active")}));document.querySelectorAll(".suggestions button").forEach(button=>button.addEventListener("click",()=>{prompt.value=button.textContent;prompt.focus()}));form.addEventListener("submit",event=>{event.preventDefault();const value=prompt.value.trim();if(!value)return;copy.textContent='I’m ready to explore "'+value+'". Connect your sources to ground this answer.';response.classList.add("visible");});
+const form = document.querySelector("#chat-form");
+const prompt = document.querySelector("#prompt");
+const response = document.querySelector(".response");
+const copy = document.querySelector("#response-copy");
+const motionToggle = document.querySelector(".motion-toggle");
+const deepThink = document.querySelector(".tool");
+
+motionToggle.hidden = false;
+motionToggle.addEventListener("click", () => {
+  const paused = document.body.classList.toggle("motion-paused");
+  motionToggle.textContent = paused ? "Play background" : "Pause background";
+});
+
+deepThink.addEventListener("click", () => {
+  deepThink.setAttribute("aria-pressed", String(deepThink.getAttribute("aria-pressed") === "false"));
+});
+
+for (const suggestion of document.querySelectorAll(".suggestions button")) {
+  suggestion.addEventListener("click", () => {
+    prompt.value = suggestion.textContent;
+    prompt.focus();
+  });
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const message = prompt.value.trim();
+  if (!message) return;
+  response.classList.add("visible");
+  copy.textContent = 'I’m ready to explore "' + message + '". Connect your sources to ground this answer.';
+});
