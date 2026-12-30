@@ -40,6 +40,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   overflow: hidden;
   pointer-events: none;
   background:
+    radial-gradient(ellipse 46% 52% at 3% 2%, #80acf07a, transparent),
+    radial-gradient(ellipse 52% 48% at 97% 98%, #6f9ee78a, transparent),
     linear-gradient(to bottom, transparent 48%, #f4f7fc 100%),
     repeating-linear-gradient(0deg, #4267a610 0 1px, transparent 1px 84px),
     repeating-linear-gradient(90deg, #4267a610 0 1px, transparent 1px 84px);
@@ -58,23 +60,28 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(ellipse 27% 12% at 67% 23%, #6585c8a0, transparent 100%),
     radial-gradient(ellipse 19% 13% at 39% 42%, #a5bbdf70, transparent 100%),
     radial-gradient(ellipse 31% 17% at 25% 61%, #7c9ed889, transparent 100%);
-  offset-path: ellipse(17vw 13vh at center);
-  animation: blue-flow 3.6s linear infinite;
+  offset-path: ellipse(17vw 8vh at center);
+  animation: blue-flow 3.6s linear infinite, swell 7.7s ease-in-out infinite;
 }
 
 .chat-backdrop::after {
   background:
+    radial-gradient(ellipse 22% 7% at 21% 19%, #699aeb75, transparent),
+    radial-gradient(ellipse 25% 8% at 78% 83%, #588ce979, transparent),
     radial-gradient(ellipse 18% 13% at 72% 43%, #aab8e491, transparent 100%),
     radial-gradient(ellipse 29% 11% at 34% 65%, #89b2d97d, transparent 100%);
-  offset-path: ellipse(11vw 17vh at center);
-  animation: blue-flow 4.8s -2.4s linear infinite;
-  mask-image: linear-gradient(black 45%, transparent 84%);
+  offset-path: ellipse(12vw 11vh at center);
+  animation: blue-flow 4.8s -2.4s linear infinite, swell 5.9s -2s ease-in-out infinite;
 }
 
 @keyframes blue-flow {
-  from { offset-distance: 0%; transform: rotate(-18deg) scale(1.04); }
-  50% { offset-distance: 50%; transform: rotate(-6deg) scale(1.14); }
-  to { offset-distance: 100%; transform: rotate(-18deg) scale(1.04); }
+  to { offset-distance: 100%; }
+}
+
+@keyframes swell {
+  0%, 100% { transform: rotate(-6deg) scale(1.05, 1); }
+  32% { transform: rotate(-12deg) scale(1.14, .92); }
+  68% { transform: rotate(-3deg) scale(1, 1.12); }
 }
 
 .motion-paused .chat-backdrop::before,
