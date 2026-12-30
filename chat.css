@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   content: "";
   position: absolute;
   inset: -24%;
+  offset-rotate: 0deg;
 }
 
 .chat-backdrop::before {
@@ -57,22 +58,23 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(ellipse 27% 12% at 67% 23%, #6585c8a0, transparent 100%),
     radial-gradient(ellipse 19% 13% at 39% 42%, #a5bbdf70, transparent 100%),
     radial-gradient(ellipse 31% 17% at 25% 61%, #7c9ed889, transparent 100%);
-  animation: blue-drift 9s ease-in-out infinite alternate;
+  offset-path: ellipse(17vw 13vh at center);
+  animation: blue-flow 3.6s linear infinite;
 }
 
 .chat-backdrop::after {
   background:
     radial-gradient(ellipse 18% 13% at 72% 43%, #aab8e491, transparent 100%),
     radial-gradient(ellipse 29% 11% at 34% 65%, #89b2d97d, transparent 100%);
-  animation: blue-drift 12s -4s ease-in-out infinite alternate-reverse;
+  offset-path: ellipse(11vw 17vh at center);
+  animation: blue-flow 4.8s -2.4s linear infinite;
   mask-image: linear-gradient(black 45%, transparent 84%);
 }
 
-@keyframes blue-drift {
-  0% { transform: translate(-12vw, -5vh) rotate(-21deg) scale(1.04); opacity: .8; }
-  36% { transform: translate(4vw, 12vh) rotate(-5deg) scale(1.14); opacity: 1; }
-  68% { transform: translate(15vw, -7vh) rotate(-14deg) scale(1.02); opacity: .82; }
-  100% { transform: translate(-7vw, 14vh) rotate(-28deg) scale(1.12); opacity: .95; }
+@keyframes blue-flow {
+  from { offset-distance: 0%; transform: rotate(-18deg) scale(1.04); }
+  50% { offset-distance: 50%; transform: rotate(-6deg) scale(1.14); }
+  to { offset-distance: 100%; transform: rotate(-18deg) scale(1.04); }
 }
 
 .motion-paused .chat-backdrop::before,
@@ -210,6 +212,6 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-backdrop::before, .chat-backdrop::after { animation: none; }
+  .chat-backdrop::before, .chat-backdrop::after { offset-path: none; animation: none; }
   .motion-toggle { display: none; }
 }
