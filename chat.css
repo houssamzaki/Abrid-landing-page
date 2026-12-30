@@ -52,7 +52,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   content: "";
   position: absolute;
   inset: -24%;
-  offset-rotate: 0deg;
+  will-change: transform, scale, rotate;
 }
 
 .chat-backdrop::before {
@@ -60,7 +60,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(ellipse 27% 12% at 67% 23%, #6585c8a0, transparent 100%),
     radial-gradient(ellipse 19% 13% at 39% 42%, #a5bbdf70, transparent 100%),
     radial-gradient(ellipse 31% 17% at 25% 61%, #7c9ed889, transparent 100%);
-  offset-path: ellipse(17vw 8vh at center);
+  --flow-radius: min(17vw, 20vh);
+  --flow-flatten: .55;
+  --flow-unflatten: 1.818182;
   animation: blue-flow 3.6s linear infinite, swell 7.7s ease-in-out infinite;
 }
 
@@ -70,18 +72,25 @@ button { font: inherit; color: inherit; cursor: pointer; }
     radial-gradient(ellipse 25% 8% at 78% 83%, #588ce979, transparent),
     radial-gradient(ellipse 18% 13% at 72% 43%, #aab8e491, transparent 100%),
     radial-gradient(ellipse 29% 11% at 34% 65%, #89b2d97d, transparent 100%);
-  offset-path: ellipse(12vw 11vh at center);
+  --flow-radius: min(12vw, 16vh);
+  --flow-flatten: .8;
+  --flow-unflatten: 1.25;
   animation: blue-flow 4.8s -2.4s linear infinite, swell 5.9s -2s ease-in-out infinite;
 }
 
 @keyframes blue-flow {
-  to { offset-distance: 100%; }
+  from {
+    transform: scaleY(var(--flow-flatten)) rotate(0turn) translateX(var(--flow-radius)) rotate(0turn) scaleY(var(--flow-unflatten));
+  }
+  to {
+    transform: scaleY(var(--flow-flatten)) rotate(1turn) translateX(var(--flow-radius)) rotate(-1turn) scaleY(var(--flow-unflatten));
+  }
 }
 
 @keyframes swell {
-  0%, 100% { transform: rotate(-6deg) scale(1.05, 1); }
-  32% { transform: rotate(-12deg) scale(1.14, .92); }
-  68% { transform: rotate(-3deg) scale(1, 1.12); }
+  0%, 100% { rotate: -6deg; scale: 1.05 1; }
+  32% { rotate: -12deg; scale: 1.14 .92; }
+  68% { rotate: -3deg; scale: 1 1.12; }
 }
 
 .motion-paused .chat-backdrop::before,
@@ -219,6 +228,6 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-backdrop::before, .chat-backdrop::after { offset-path: none; animation: none; }
+  .chat-backdrop::before, .chat-backdrop::after { animation: none; will-change: auto; }
   .motion-toggle { display: none; }
 }
