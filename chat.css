@@ -47,47 +47,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
     repeating-linear-gradient(90deg, #4267a610 0 1px, transparent 1px 84px);
 }
 
-.chat-backdrop::before,
-.chat-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: -24%;
-  will-change: transform, scale, rotate;
+.chat-backdrop canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
-
-.chat-backdrop::before {
-  background: url("assets/chat-wave.svg") 78% 24% / 86% 40% no-repeat;
-  --flow-radius: min(17vw, 20vh);
-  --flow-flatten: .55;
-  --flow-unflatten: 1.818182;
-  animation: blue-flow 3.6s linear infinite, swell 7.7s ease-in-out infinite;
-}
-
-.chat-backdrop::after {
-  background: url("assets/chat-wave.svg") 20% 77% / 97% 48% no-repeat;
-  --flow-radius: min(12vw, 16vh);
-  --flow-flatten: .8;
-  --flow-unflatten: 1.25;
-  animation: blue-flow 4.8s -2.4s linear infinite, swell 5.9s -2s ease-in-out infinite;
-}
-
-@keyframes blue-flow {
-  from {
-    transform: scaleY(var(--flow-flatten)) rotate(0turn) translateX(var(--flow-radius)) rotate(0turn) scaleY(var(--flow-unflatten));
-  }
-  to {
-    transform: scaleY(var(--flow-flatten)) rotate(1turn) translateX(var(--flow-radius)) rotate(-1turn) scaleY(var(--flow-unflatten));
-  }
-}
-
-@keyframes swell {
-  0%, 100% { rotate: -6deg; scale: 1.05 1; }
-  32% { rotate: -12deg; scale: 1.14 .92; }
-  68% { rotate: -3deg; scale: 1 1.12; }
-}
-
-.motion-paused .chat-backdrop::before,
-.motion-paused .chat-backdrop::after { animation-play-state: paused; }
 
 .chat-nav {
   width: min(100% - 2rem, 76rem);
@@ -221,6 +185,5 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chat-backdrop::before, .chat-backdrop::after { animation: none; will-change: auto; }
   .motion-toggle { display: none; }
 }
