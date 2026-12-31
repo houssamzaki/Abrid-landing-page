@@ -44,7 +44,7 @@ function startBackground(canvas) {
   }
 
   function animate(now) {
-    time += Math.max(0, Math.min(now - lastTime, 50)) / 1000;
+    time += Math.max(0, Math.min(now - lastTime, 50)) / 2000;
     lastTime = now;
     draw();
     frame = requestAnimationFrame(animate);
