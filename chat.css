@@ -51,7 +51,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chat-backdrop::after {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -24%;
   will-change: transform, scale, rotate;
 }
 
@@ -81,15 +81,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 @keyframes blue-flow {
   from {
     transform: scaleY(var(--flow-flatten)) rotate(0turn) translateX(var(--flow-radius)) rotate(0turn) scaleY(var(--flow-unflatten));
-  }
-  25% {
-    transform: scaleY(var(--flow-flatten)) rotate(.25turn) translateX(var(--flow-radius)) rotate(-.25turn) scaleY(var(--flow-unflatten));
-  }
-  50% {
-    transform: scaleY(var(--flow-flatten)) rotate(.5turn) translateX(var(--flow-radius)) rotate(-.5turn) scaleY(var(--flow-unflatten));
-  }
-  75% {
-    transform: scaleY(var(--flow-flatten)) rotate(.75turn) translateX(var(--flow-radius)) rotate(-.75turn) scaleY(var(--flow-unflatten));
   }
   to {
     transform: scaleY(var(--flow-flatten)) rotate(1turn) translateX(var(--flow-radius)) rotate(-1turn) scaleY(var(--flow-unflatten));
