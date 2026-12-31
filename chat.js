@@ -2,7 +2,6 @@ const form = document.querySelector("#chat-form");
 const prompt = document.querySelector("#prompt");
 const response = document.querySelector(".response");
 const copy = document.querySelector("#response-copy");
-const motionToggle = document.querySelector(".motion-toggle");
 const deepThink = document.querySelector(".tool");
 
 function startBackground(canvas) {
@@ -13,7 +12,6 @@ function startBackground(canvas) {
   const { width, height } = canvas;
   const image = context.createImageData(width, height);
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let paused = false;
   let frame;
   let lastTime;
   let time = 0;
@@ -52,17 +50,11 @@ function startBackground(canvas) {
 
   function updatePlayback() {
     cancelAnimationFrame(frame);
-    if (paused || reduced.matches || document.hidden) return;
+    if (reduced.matches || document.hidden) return;
     lastTime = performance.now();
     frame = requestAnimationFrame(animate);
   }
 
-  motionToggle.hidden = false;
-  motionToggle.addEventListener("click", () => {
-    paused = !paused;
-    motionToggle.textContent = paused ? "Play background" : "Pause background";
-    updatePlayback();
-  });
   reduced.addEventListener("change", updatePlayback);
   document.addEventListener("visibilitychange", updatePlayback);
   draw();
