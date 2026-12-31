@@ -30,6 +30,7 @@
   --suggestion: #12233db8;
   --suggestion-hover: #1b3155;
   --qr-ink: #22365a;
+  --qr-surface: #f7faff;
 }
 
 body.light-mode {
@@ -50,6 +51,7 @@ body.light-mode {
   --suggestion: #f4f8ffb8;
   --suggestion-hover: #fff;
   --qr-ink: #22365a;
+  --qr-surface: #ffffff;
 }
 
 * { box-sizing: border-box; }
@@ -132,14 +134,55 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .app-menu:hover .app-popover, .app-menu:focus-within .app-popover { display: block; }
 .app-popover p { color: var(--muted); font-size: .8rem; margin: 3px 0 14px; }
 .qr-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.qr { display: grid; justify-items: center; gap: 8px; padding: 10px; border-radius: 12px; background: var(--tile); font-size: .8rem; }
-.qr i {
+.qr { display: grid; justify-items: center; gap: 7px; padding: 12px 8px 10px; border-radius: 14px; background: var(--tile); font-size: .72rem; text-align: center; }
+.qr > span:last-child { color: var(--muted); font-size: .68rem; }
+.qr-art {
+  position: relative;
   display: block;
-  width: min(100%, 100px);
+  width: 128px;
+  max-width: 100%;
   aspect-ratio: 1;
-  border: 5px solid var(--qr-ink);
-  background: repeating-linear-gradient(45deg, #eaf1ff 0 5px, var(--qr-ink) 5px 8px);
+  overflow: hidden;
+  border: 7px solid var(--qr-surface);
+  border-radius: 10px;
+  background-color: var(--qr-surface);
+  background-image:
+    radial-gradient(circle, var(--qr-ink) 0 2px, transparent 2.4px),
+    radial-gradient(circle, var(--qr-ink) 0 1.5px, transparent 1.9px),
+    linear-gradient(90deg, transparent 47%, var(--qr-ink) 48% 52%, transparent 53%);
+  background-position: 2px 4px, 6px 8px, 0 0;
+  background-size: 9px 9px, 13px 13px, 19px 19px;
+  box-shadow: 0 7px 16px #0002;
 }
+.finder {
+  position: absolute;
+  z-index: 1;
+  width: 25px;
+  height: 25px;
+  border: 5px solid var(--qr-ink);
+  border-radius: 50%;
+  background: var(--qr-surface);
+  box-shadow: 0 0 0 3px var(--qr-surface);
+}
+.finder-one { top: 1px; left: 1px; }
+.finder-two { top: 1px; right: 1px; }
+.finder-three { bottom: 1px; left: 1px; }
+.qr-mark {
+  position: absolute;
+  z-index: 2;
+  inset: 50% auto auto 50%;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 3px solid var(--qr-surface);
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font: 800 16px/1 Newsreader, serif;
+  transform: translate(-50%, -50%);
+}
+.qr strong { font-size: .75rem; }
 
 .chat-home {
   width: min(100% - 2rem, 51rem);
