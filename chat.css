@@ -104,6 +104,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: block;
   width: clamp(94px, 14vw, 126px);
   height: auto;
+  filter: brightness(0) invert(1);
+}
+
+.light-mode .brand img {
   filter: brightness(0) saturate(100%) invert(34%) sepia(33%) saturate(1815%) hue-rotate(189deg) brightness(94%);
 }
 
