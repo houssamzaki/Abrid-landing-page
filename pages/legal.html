@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ABRID · Assistant juridique</title>
+  <link rel="stylesheet" href="../styles/chat.css">
+  <style>
+    .legal-chat [hidden] { display: none; }
+    .chat-home.legal-home { padding-block: clamp(2rem, 8svh, 6rem) 3rem; }
+    .legal-home h1 { margin-bottom: 14px; font-size: clamp(2.4rem, 5vw, 3.65rem); }
+    .legal-scope { max-width: 62ch; margin: 0 auto 28px; color: var(--muted); text-align: center; text-wrap: pretty; }
+    .legal-chat .send { color: var(--page); flex: 0 0 44px; }
+    .legal-chat button:disabled { opacity: .6; cursor: wait; }
+    .legal-home textarea { field-sizing: content; font-size: 1rem; min-height: 64px; max-height: 12rem; }
+    .legal-home textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    #legal-thread:not(:empty) { display: grid; gap: .75rem; margin-block: 0 1rem; }
+    .legal-message { min-width: 0; padding: 1rem; overflow-wrap: anywhere; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); }
+    .legal-user { margin-inline-start: clamp(1rem, 6vw, 4rem); background: var(--tile); }
+    .legal-message h2 { margin: 0 0 .5rem; font-size: 1rem; }
+    .legal-message h3 { margin: .85rem 0 .3rem; font-size: .9rem; }
+    .legal-message p { margin: .55rem 0; }
+    .legal-message a { color: var(--accent); text-underline-offset: .2em; }
+    .legal-message ol { margin-block: 0; padding-inline-start: 1.4rem; }
+    .legal-message li { margin-block: .4rem; }
+    .legal-refs { display: inline-flex; flex-wrap: wrap; gap: .25rem; margin-inline-start: .35rem; }
+    .legal-message .legal-ref { display: inline-grid; place-items: center; min-inline-size: 24px; min-block-size: 24px; border-radius: 6px; background: var(--pressed); color: #a3c4ff; text-decoration: none; font-weight: 700; }
+    .legal-edition { display: inline-block; margin-block: .25rem; padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); font-size: .83rem; }
+    #legal-note { margin: .5rem .25rem 0; color: var(--muted); font-size: .85rem; }
+  </style>
+  <script src="../scripts/legal.js" defer></script>
+</head>
+<body class="legal-chat">
+  <div class="chat-backdrop" aria-hidden="true"></div>
+  <header class="chat-nav">
+    <a class="brand" href="hero.html" aria-label="Retour à l’accueil ABRID">
+      <img src="../assets/abali-logo.svg" width="126" height="41" alt="">
+    </a>
+    <button class="tool" id="legal-new" type="button" hidden>Nouvelle conversation</button>
+  </header>
+  <main class="chat-home legal-home">
+    <div id="legal-welcome">
+      <h1>Que voulez-vous savoir&nbsp;?</h1>
+      <p class="legal-scope">Posez vos questions sur les SMS publicitaires au Maroc. Les réponses s’appuient sur l’article 10 de la loi 09-08 (édition de 2009) et la fiche de la CNDP.</p>
+      <div class="suggestions">
+        <button type="button" id="legal-example">Faut-il mon accord pour recevoir des SMS publicitaires&nbsp;?</button>
+        <button type="button">Une entreprise peut-elle utiliser mon numéro de téléphone pour du marketing&nbsp;?</button>
+      </div>
+    </div>
+    <section id="legal-thread" role="log" aria-label="Conversation"></section>
+    <form class="composer" id="legal-ask">
+      <textarea id="legal-question" required maxlength="2000" rows="2" dir="auto" placeholder="Écrivez votre question…" aria-label="Votre question" aria-describedby="legal-note"></textarea>
+      <div class="composer-footer">
+        <span>SMS publicitaires au Maroc</span>
+        <button type="submit" class="send" aria-label="Envoyer la question"><span aria-hidden="true"></span></button>
+      </div>
+      <p id="legal-note">L’applicabilité actuelle des règles reste à vérifier.</p>
+    </form>
+  </main>
+</body>
+</html>
