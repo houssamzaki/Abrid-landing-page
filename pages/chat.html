@@ -8,6 +8,16 @@
   <script src="../scripts/chat.js" defer></script>
 </head>
 <body>
+  <dialog id="legal-notice" aria-labelledby="legal-title" aria-describedby="legal-copy">
+    <div class="notice-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" stroke-linejoin="round"/><path d="M12 9v5m0 3v.5" stroke-linecap="round"/></svg> Important notice</div>
+    <h2 id="legal-title" tabindex="-1" autofocus>Before you use Abrid</h2>
+    <p id="legal-copy">Abrid provides general legal information only. Its answers may be incomplete or out of date and cannot replace advice from a qualified lawyer or legal professional.</p>
+    <p>For advice about your situation, consult a qualified legal professional.</p>
+    <div class="notice-actions">
+      <button class="notice-agree" type="button">Agree and continue</button>
+      <button class="notice-decline" type="button">I don't agree</button>
+    </div>
+  </dialog>
   <div class="chat-backdrop" aria-hidden="true">
     <canvas width="192" height="108"></canvas>
   </div>
@@ -63,5 +73,8 @@
       <div id="response-copy"></div>
     </section>
   </main>
+  <footer class="legal-footer">
+    <p>Abrid provides general legal information only. For advice about your situation, consult a qualified lawyer or legal professional.</p>
+  </footer>
 </body>
 </html>

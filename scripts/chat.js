@@ -6,10 +6,16 @@ const themeToggle = document.querySelector(".theme-toggle");
 const motionToggle = document.querySelector(".motion-toggle");
 const deepThink = document.querySelector(".tool");
 
-themeToggle.addEventListener("click", () => {
-  const light = document.body.classList.toggle("light-mode");
+function setTheme(light) {
+  document.body.classList.toggle("light-mode", light);
   themeToggle.setAttribute("aria-pressed", String(light));
   themeToggle.textContent = light ? "Dark mode" : "Light mode";
+}
+try { setTheme(localStorage.getItem("abrid-chat-theme") === "light"); } catch { setTheme(false); }
+themeToggle.addEventListener("click", () => {
+  const light = !document.body.classList.contains("light-mode");
+  setTheme(light);
+  try { localStorage.setItem("abrid-chat-theme", light ? "light" : "dark"); } catch {}
 });
 
 function startBackground(canvas) {
@@ -95,3 +101,12 @@ form.addEventListener("submit", (event) => {
   response.classList.add("visible");
   copy.textContent = 'I’m ready to explore "' + message + '". Connect your sources to ground this answer.';
 });
+
+const notice = document.querySelector("#legal-notice");
+notice.addEventListener("cancel", (event) => event.preventDefault());
+notice.querySelector(".notice-agree").addEventListener("click", () => {
+  notice.close();
+  prompt.focus();
+});
+notice.querySelector(".notice-decline").addEventListener("click", () => location.replace("hero.html"));
+if (window.self === window.top || new URLSearchParams(location.search).get("preview") !== "1") notice.showModal();
