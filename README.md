@@ -1,9 +1,14 @@
-# Rug system home mockup
+# Abrid website files
 
-Open `index.html` directly for the landing page preview. To index sources and ask questions, run the local API using the [Rug setup guide](../../README.md).
+Open `pages/hero.html` for the current landing page. `styles/` and `scripts/` contain the matching stylesheets and JavaScript. `assets/` contains the shared logo, images, and fonts.
 
-The page uses a light editorial SaaS style inspired by the supplied Gemini, Perplexity, ChatGPT, and Codex references. It includes a product hero, workspace preview, source-to-answer workflow cards, responsive layouts, keyboard focus states, and reduced-motion support.
+## Folder guide
 
-## ABRID loader
+- `pages/index.html` redirects to the hero page.
+- `pages/hero.html` is the landing page concept.
+- `pages/chat.html` is the chat interface mockup.
+- `components/abrid-loader.html` is the reusable loader markup.
+- `styles/` holds page and component CSS.
+- `scripts/` holds page and feature JavaScript.
+- `assets/` holds images, fonts, and the logo.
 
-`abrid-loader.css` is loaded by `index.html`, so the River Bend loader styles are available anywhere in the home page. The complete reusable SVG markup lives in `abrid-loader.html`. Copy either `.abrid-loader` block into a page section and keep its `role="status"` and `aria-label="Loading"` attributes. The animation respects `prefers-reduced-motion`.
