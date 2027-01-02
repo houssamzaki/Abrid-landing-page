@@ -1,10 +1,10 @@
-const form = document.querySelector("#chat-form");
-const prompt = document.querySelector("#prompt");
-const response = document.querySelector(".response");
-const copy = document.querySelector("#response-copy");
+const prompt = document.querySelector("#rag-question");
+const askForm = document.querySelector("#rag-ask");
 const themeToggle = document.querySelector(".theme-toggle");
 const motionToggle = document.querySelector(".motion-toggle");
-const deepThink = document.querySelector(".tool");
+const addDocument = document.querySelector("[aria-controls='rag-upload']");
+const upload = document.getElementById("rag-upload");
+const uploadClose = upload ? upload.querySelector(".upload-close") : null;
 
 function setTheme(light) {
   document.body.classList.toggle("light-mode", light);
@@ -83,30 +83,86 @@ function startBackground(canvas) {
 
 startBackground(document.querySelector(".chat-backdrop canvas"));
 
-deepThink.addEventListener("click", () => {
-  deepThink.setAttribute("aria-pressed", String(deepThink.getAttribute("aria-pressed") === "false"));
+function setUploadOpen(open) {
+  if (!upload || !addDocument) return;
+  upload.hidden = !open;
+  addDocument.setAttribute("aria-expanded", String(open));
+  if (open) {
+    const thread = document.getElementById("chat");
+    if (thread && document.body.classList.contains("has-messages")) {
+      requestAnimationFrame(() => { thread.scrollTop = thread.scrollHeight; });
+    }
+    document.getElementById("rag-file").focus();
+  }
+}
+window.abridOpenUpload = () => setUploadOpen(true);
+
+addDocument.addEventListener("click", () => {
+  setUploadOpen(upload.hidden);
 });
+if (uploadClose) {
+  uploadClose.addEventListener("click", () => {
+    setUploadOpen(false);
+    addDocument.focus();
+  });
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && upload && !upload.hidden) {
+    setUploadOpen(false);
+    addDocument.focus();
+  }
+});
+
+function resizePrompt() {
+  if (!prompt) return;
+  prompt.style.height = "auto";
+  const max = 168;
+  prompt.style.height = Math.min(prompt.scrollHeight, max) + "px";
+}
+window.abridResizePrompt = resizePrompt;
+let clearNextNewline = false;
+if (prompt) {
+  prompt.addEventListener("input", () => {
+    if (clearNextNewline && (prompt.value === "\n" || prompt.value === "\r\n")) {
+      prompt.value = "";
+      clearNextNewline = false;
+    }
+    resizePrompt();
+  });
+  prompt.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      if (prompt.value.trim()) {
+        clearNextNewline = true;
+        askForm.requestSubmit();
+        setTimeout(() => {
+          if (clearNextNewline && (prompt.value === "\n" || prompt.value === "\r\n")) {
+            prompt.value = "";
+            resizePrompt();
+          }
+          clearNextNewline = false;
+        }, 0);
+      }
+    }
+  });
+}
 
 for (const suggestion of document.querySelectorAll(".suggestions button")) {
   suggestion.addEventListener("click", () => {
-    prompt.value = suggestion.textContent;
+    prompt.value = suggestion.textContent.trim();
+    resizePrompt();
+    prompt.dispatchEvent(new Event("input"));
     prompt.focus();
   });
 }
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const message = prompt.value.trim();
-  if (!message) return;
-  response.classList.add("visible");
-  copy.textContent = 'I’m ready to explore "' + message + '". Connect your sources to ground this answer.';
-});
-
 const notice = document.querySelector("#legal-notice");
-notice.addEventListener("cancel", (event) => event.preventDefault());
-notice.querySelector(".notice-agree").addEventListener("click", () => {
-  notice.close();
-  prompt.focus();
-});
-notice.querySelector(".notice-decline").addEventListener("click", () => location.replace("hero.html"));
-if (window.self === window.top || new URLSearchParams(location.search).get("preview") !== "1") notice.showModal();
+if (notice) {
+  notice.addEventListener("cancel", (event) => event.preventDefault());
+  notice.querySelector(".notice-agree").addEventListener("click", () => {
+    notice.close();
+    prompt.focus();
+  });
+  notice.querySelector(".notice-decline").addEventListener("click", () => location.replace("hero.html"));
+  if (window.self === window.top || new URLSearchParams(location.search).get("preview") !== "1") notice.showModal();
+}
